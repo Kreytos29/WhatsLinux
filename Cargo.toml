@@ -1,0 +1,23 @@
+[package]
+name = "whatslinux"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+notify-rust = "4.19.0"
+tao = "0.38.0"
+tray-icon = "0.28.0"
+wry = "0.58.2"
+gtk = "0.19"
+webkit2gtk = { version = "3.1", features = ["v2_40"] }
+url = "2.5.9"
+signal-hook = "0.4.6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 4
+
+[patch.crates-io]
+wry = { path = "vendor/wry" }
